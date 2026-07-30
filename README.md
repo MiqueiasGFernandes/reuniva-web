@@ -27,6 +27,8 @@ npm run start      # servidor de produção
 npm run lint       # análise estática
 npm run typecheck  # verificação de tipos
 npm test           # testes automatizados
+npm run e2e         # testes E2E headless (Next.js e API devem estar executando)
+npm run e2e:open    # abre o runner interativo do Cypress
 npm run fake:api   # API fake contratual em http://127.0.0.1:8000
 ```
 

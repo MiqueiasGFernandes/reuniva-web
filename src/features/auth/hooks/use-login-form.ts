@@ -1,10 +1,10 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import {
-  initialLoginState,
-  loginAction,
-} from "../actions/login-action";
+import { loginAction } from "../actions/login-action";
+import type { LoginActionState } from "../actions/login-action";
+
+const initialLoginState: LoginActionState = { status: "idle" };
 
 export function useLoginForm() {
   const [state, action, isPending] = useActionState(loginAction, initialLoginState);

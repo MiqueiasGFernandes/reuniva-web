@@ -10,8 +10,6 @@ export type LoginActionState = Readonly<{
   fields?: Readonly<{ email?: string; password?: string }>;
 }>;
 
-export const initialLoginState: LoginActionState = { status: "idle" };
-
 function getApiBaseUrl(): string {
   const configuredUrl = process.env.REUNIVA_API_URL?.trim();
   if (configuredUrl) return configuredUrl;
@@ -20,7 +18,7 @@ function getApiBaseUrl(): string {
 }
 
 const failureMessages = {
-  invalid_credentials: "E-mail ou senha inválidos.",
+  invalid_credentials: "Usuário ou senha incorretos.",
   email_not_verified: "Confirme seu e-mail antes de entrar.",
   rate_limited: "Muitas tentativas. Aguarde um momento e tente novamente.",
   unexpected_response: "Não foi possível concluir o login. Tente novamente.",
