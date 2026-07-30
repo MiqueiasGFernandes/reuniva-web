@@ -1,0 +1,22 @@
+.slogan {
+  width: min(100%, 38.125rem);
+  font-size: var(--type-display-lg-size);
+  font-weight: var(--font-weight-hierarchy);
+  line-height: var(--type-display-lg-line);
+  letter-spacing: var(--type-display-lg-tracking);
+}
+
+.highlight {
+  color: var(--accent-amber);
+}
+
+.line {
+  display: block;
+}
+
+@media (max-width: 36rem) {
+  .slogan {
+    font-size: 2.6rem;
+    line-height: 3.05rem;
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revisar frontend Reuniva"
+  short_description: "Revisa arquitetura e qualidade do frontend"
+  default_prompt: "Use $review-reuniva-frontend para revisar esta alteração no frontend da Reuniva."

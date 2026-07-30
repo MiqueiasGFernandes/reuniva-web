@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementar frontend Reuniva"
+  short_description: "Implementa features Next.js e React na Reuniva"
+  default_prompt: "Use $implement-reuniva-frontend para implementar esta funcionalidade no frontend da Reuniva."

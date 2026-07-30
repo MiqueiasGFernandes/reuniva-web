@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="S&#195;&#173;mbolo Reuniva" clip-path="url(#clip0_0_14)">
+<path id="Vector" d="M28 0H12C5.37258 0 0 5.37258 0 12V28C0 34.6274 5.37258 40 12 40H28C34.6274 40 40 34.6274 40 28V12C40 5.37258 34.6274 0 28 0Z" fill="#F3F1FF"/>
+<path id="Vector_2" d="M12 22.5C12 17.2533 15.8056 13 20.5 13C25.1944 13 29 17.2533 29 22.5" stroke="#46349A" stroke-width="3" stroke-linecap="round"/>
+<path id="Vector_3" d="M15 20C16.6569 20 18 18.6569 18 17C18 15.3431 16.6569 14 15 14C13.3431 14 12 15.3431 12 17C12 18.6569 13.3431 20 15 20Z" fill="#D95743"/>
+<path id="Vector_4" d="M26 19C27.6569 19 29 17.6569 29 16C29 14.3431 27.6569 13 26 13C24.3431 13 23 14.3431 23 16C23 17.6569 24.3431 19 26 19Z" fill="#F4B740"/>
+<path id="Vector_5" d="M20.5 28.5C22.7091 28.5 24.5 26.7091 24.5 24.5C24.5 22.2909 22.7091 20.5 20.5 20.5C18.2909 20.5 16.5 22.2909 16.5 24.5C16.5 26.7091 18.2909 28.5 20.5 28.5Z" fill="#5942BF"/>
+</g>
+<defs>
+<clipPath id="clip0_0_14">
+<rect width="40" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>

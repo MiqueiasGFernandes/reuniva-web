@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#195;&#141;cone Comunidade" clip-path="url(#clip0_0_26)">
+<path id="Vector" d="M34 0H14C6.26801 0 0 6.26801 0 14V34C0 41.732 6.26801 48 14 48H34C41.732 48 48 41.732 48 34V14C48 6.26801 41.732 0 34 0Z" fill="#F3F1FF"/>
+<path id="Vector_2" d="M15 31C16.5 26 20 23 24 23C28 23 31.5 26 33 31" stroke="#46349A" stroke-width="2.5" stroke-linecap="round"/>
+<path id="Vector_3" d="M24 23C26.7614 23 29 20.7614 29 18C29 15.2386 26.7614 13 24 13C21.2386 13 19 15.2386 19 18C19 20.7614 21.2386 23 24 23Z" fill="#D95743"/>
+<path id="Vector_4" d="M34 19L36 21L40 16" stroke="#5942BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_0_26">
+<rect width="48" height="48" fill="white"/>
+</clipPath>
+</defs>
+</svg>

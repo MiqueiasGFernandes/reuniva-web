@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementar feature do Figma"
+  short_description: "Implementa Figma com contrato de API"
+  default_prompt: "Use $implement-figma-api-feature para implementar esta funcionalidade a partir do protótipo do Figma e do contrato da API."

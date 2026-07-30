@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ajustar layout e estilos"
+  short_description: "Ajustes visuais consistentes e responsivos"
+  default_prompt: "Use $adjust-layout-styles para ajustar o layout e a estilização deste componente."
