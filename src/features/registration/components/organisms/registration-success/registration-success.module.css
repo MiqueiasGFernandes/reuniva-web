@@ -1,0 +1,120 @@
+.success {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.125rem;
+  text-align: center;
+}
+
+.icon {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--primary);
+  border-radius: 1rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+  font-size: var(--type-label-sm-size);
+  font-weight: var(--font-weight-interface);
+  line-height: var(--type-label-sm-line);
+  letter-spacing: var(--type-label-sm-tracking);
+}
+
+.eyebrow span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent-coral);
+}
+
+.success h1 {
+  font-size: var(--type-heading-lg-size);
+  font-weight: var(--font-weight-hierarchy);
+  line-height: var(--type-heading-lg-line);
+  letter-spacing: var(--type-heading-lg-tracking);
+}
+
+.description {
+  max-width: 27.5rem;
+  color: var(--muted);
+  font-size: var(--type-body-md-size);
+  line-height: var(--type-body-md-line);
+}
+
+.verification {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--background);
+  text-align: left;
+}
+
+.verification strong {
+  font-size: var(--type-heading-sm-size);
+  font-weight: var(--font-weight-interface);
+  line-height: var(--type-heading-sm-line);
+}
+
+.verification p {
+  color: var(--muted);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+}
+
+.verification .status {
+  color: var(--primary);
+  font-weight: var(--font-weight-interface);
+}
+
+.login {
+  display: flex;
+  width: 100%;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  color: white;
+  background: var(--primary);
+  box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(38 32 77 / 24%);
+  font-weight: var(--font-weight-interface);
+  transition:
+    background-color var(--motion-duration-interactive) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-interactive) var(--motion-easing-standard);
+}
+
+.login:hover {
+  background: var(--primary-mid);
+}
+
+.guidance {
+  color: var(--muted);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+}
+
+@media (max-width: 520px) {
+  .success {
+    gap: 1rem;
+  }
+
+  .success h1 {
+    font-size: var(--type-heading-md-size);
+    line-height: var(--type-heading-md-line);
+  }
+}

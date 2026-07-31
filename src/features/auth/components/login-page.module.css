@@ -217,6 +217,9 @@
   border: 1px solid var(--border);
   border-radius: 0.75rem;
   background: var(--background);
+  transition:
+    border-color var(--motion-duration-interactive) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-interactive) var(--motion-easing-standard);
 }
 
 .inputShell:focus-within {
@@ -259,7 +262,10 @@
   border: 0;
   background: transparent;
   cursor: pointer;
+  transition: opacity var(--motion-duration-interactive) var(--motion-easing-standard);
 }
+
+.passwordToggle:hover { opacity: 0.72; }
 
 .fieldError,
 .formError {
@@ -295,6 +301,10 @@
   font-weight: var(--font-weight-interface);
   line-height: 1.375rem;
   cursor: pointer;
+  transition:
+    background-color var(--motion-duration-interactive) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-interactive) var(--motion-easing-standard),
+    opacity var(--motion-duration-interactive) var(--motion-easing-standard);
 }
 
 .submit:hover:not(:disabled) { background: var(--primary-mid); }
@@ -320,7 +330,18 @@
   line-height: var(--type-body-sm-line);
 }
 
-.signup span:last-child { color: var(--primary); font-weight: var(--font-weight-interface); }
+.signup a {
+  color: var(--primary);
+  font-weight: var(--font-weight-interface);
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--motion-duration-interactive) var(--motion-easing-standard);
+}
+
+.signup a:hover {
+  text-decoration: underline;
+  text-decoration-color: currentcolor;
+}
 
 @media (max-width: 62rem) {
   .page { grid-template-columns: 1fr; }
@@ -337,8 +358,4 @@
   .card { width: 100%; gap: 1.5rem; padding: 1.5rem; border-radius: 1.25rem; }
   .cardHeading h2 { font-size: 1.9rem; line-height: 2.4rem; }
   .options, .signup { align-items: flex-start; flex-direction: column; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .submit { transition: none; }
 }

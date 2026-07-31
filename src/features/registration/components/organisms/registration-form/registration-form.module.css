@@ -1,0 +1,27 @@
+.form { display: flex; flex-direction: column; gap: 1.25rem; }
+.heading { display: flex; flex-direction: column; align-items: flex-start; gap: 0.625rem; }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.625rem; border: 1px solid var(--primary); border-radius: 1rem; color: var(--primary); background: var(--primary-soft); font-size: var(--type-label-sm-size); font-weight: var(--font-weight-interface); line-height: var(--type-label-sm-line); letter-spacing: var(--type-label-sm-tracking); }
+.eyebrow span { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent-coral); }
+.heading h1 { font-size: var(--type-heading-lg-size); font-weight: var(--font-weight-hierarchy); line-height: var(--type-heading-lg-line); letter-spacing: var(--type-heading-lg-tracking); }
+.heading > p:last-child { color: var(--muted); font-size: var(--type-body-md-size); line-height: var(--type-body-md-line); }
+.testAutofill { align-self: flex-start; padding: 0.5rem 0.75rem; border: 1px dashed var(--primary); border-radius: 0.5rem; color: var(--primary); background: var(--primary-soft); font: inherit; font-size: var(--type-body-sm-size); font-weight: var(--font-weight-interface); cursor: pointer; transition: opacity var(--motion-duration-interactive) var(--motion-easing-standard); }
+.testAutofill:hover { border-style: solid; opacity: 0.8; }
+.fields { display: flex; min-width: 0; flex-direction: column; gap: 0.875rem; border: 0; }
+.fields[hidden] { display: none; }
+.addressGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+.compactFields { gap: 0.625rem; }
+.compactFields input { height: 2.75rem; }
+.selectField { display: flex; flex-direction: column; gap: 0.5rem; font-size: var(--type-ui-size); font-weight: var(--font-weight-interface); line-height: var(--type-ui-line); }
+.selectField select { width: 100%; height: 3.25rem; padding: 0 1rem; border: 1px solid var(--border); border-radius: 0.75rem; outline: 0; color: var(--foreground); background: var(--background); font: inherit; transition: border-color var(--motion-duration-interactive) var(--motion-easing-standard), box-shadow var(--motion-duration-interactive) var(--motion-easing-standard); }
+.selectField select:focus { border: 1.5px solid var(--primary); box-shadow: 0 0 0 3px rgb(70 52 154 / 12%); }
+.terms { display: flex; align-items: flex-start; gap: 0.625rem; color: var(--muted); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
+.terms input { width: 1.125rem; height: 1.125rem; margin-top: 0.125rem; flex: 0 0 auto; accent-color: var(--primary); }
+.primary { width: 100%; height: 3.25rem; border: 0; border-radius: 0.75rem; color: white; background: var(--primary); box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(38 32 77 / 24%); font: inherit; font-weight: var(--font-weight-interface); cursor: pointer; transition: background-color var(--motion-duration-interactive) var(--motion-easing-standard), box-shadow var(--motion-duration-interactive) var(--motion-easing-standard), opacity var(--motion-duration-interactive) var(--motion-easing-standard); }
+.primary:hover:not(:disabled) { background: var(--primary-mid); }
+.primary:disabled { cursor: wait; opacity: 0.7; }
+.secondary { display: flex; min-height: 1.375rem; align-items: center; justify-content: center; gap: 0.375rem; color: var(--muted); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
+.secondary a, .secondary button { border: 0; color: var(--primary); background: transparent; font: inherit; font-weight: var(--font-weight-interface); cursor: pointer; transition: color var(--motion-duration-interactive) var(--motion-easing-standard), opacity var(--motion-duration-interactive) var(--motion-easing-standard); }
+.secondary a:hover, .secondary button:hover { opacity: 0.72; }
+.error, .formError { color: #a63f3f; font-size: var(--type-caption-size); font-weight: var(--font-weight-interface); line-height: var(--type-caption-line); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@media (max-width: 520px) { .addressGrid { grid-template-columns: 1fr; } }

@@ -40,3 +40,10 @@ O Figma define apresentação e interação visual; o OpenAPI canônico define d
 - Caption SM: 13 px / 20 px, peso 600, tracking 3%.
 - Label SM: 12 px / 16 px, peso 600, tracking 4%.
 - Exceções documentadas em componentes específicos podem complementar a escala, mas não introduzir famílias ou pesos novos.
+
+## Movimento e estados interativos
+
+- Usar `300ms` com a curva `cubic-bezier(0.4, 0, 0.2, 1)` como padrão para transições de hover, foco e seleção em controles interativos.
+- Aplicar a transição por padrão a `button`, `[role="button"]`, `input`, `select` e `textarea`; estilos locais podem restringir as propriedades quando o componente exigir.
+- Animar somente propriedades visuais diretamente afetadas pelo estado, como `background-color`, `border-color`, `box-shadow`, `color`, `opacity`, `outline-color`, `transform` e `accent-color`.
+- Reutilizar os tokens globais `--motion-duration-interactive` e `--motion-easing-standard` e zerar a duração quando `prefers-reduced-motion: reduce` estiver ativo.

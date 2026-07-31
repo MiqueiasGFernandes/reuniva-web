@@ -10,6 +10,8 @@
   --accent-amber: #f4b740;
   --muted: #6d665f;
   --border: #ddd7cf;
+  --motion-duration-interactive: 300ms;
+  --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --font-body: var(--font-manrope), Arial, sans-serif;
   --font-weight-reading: 400;
   --font-weight-interface: 600;
@@ -125,6 +127,20 @@ a {
   text-decoration: none;
 }
 
+:where(button, [role="button"], input, select, textarea) {
+  transition-duration: var(--motion-duration-interactive);
+  transition-property:
+    accent-color,
+    background-color,
+    border-color,
+    box-shadow,
+    color,
+    opacity,
+    outline-color,
+    transform;
+  transition-timing-function: var(--motion-easing-standard);
+}
+
 :focus-visible {
   outline: 3px solid rgb(70 52 154 / 28%);
   outline-offset: 3px;
@@ -133,4 +149,10 @@ a {
 ::selection {
   color: var(--foreground);
   background: var(--primary-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-interactive: 0s;
+  }
 }

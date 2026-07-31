@@ -1,0 +1,6 @@
+.progress { display: flex; flex-direction: column; gap: 0.625rem; }
+.labels { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
+.labels strong { color: var(--primary); font-size: var(--type-label-sm-size); line-height: var(--type-label-sm-line); letter-spacing: var(--type-label-sm-tracking); }
+.track { display: grid; height: 0.5rem; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.track span { border-radius: 999px; background: var(--primary-soft); }
+.track .complete { background: var(--primary); }

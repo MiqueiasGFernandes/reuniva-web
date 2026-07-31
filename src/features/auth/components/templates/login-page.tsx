@@ -1,4 +1,5 @@
 import { Brand } from "../atoms/brand";
+import Link from "next/link";
 import { HeroSlogan } from "../atoms/hero-slogan/hero-slogan";
 import { LoginForm } from "../organisms/login-form";
 import styles from "../login-page.module.css";
@@ -35,7 +36,7 @@ export function LoginPage() {
             <p>Acesse o Reuniva e continue transformando gestão em cuidado.</p>
           </div>
           <LoginForm />
-          <div className={styles.signup}><span>Sua organização ainda não usa o Reuniva?</span><span>Cadastre-se</span></div>
+          <div className={styles.signup}><span>Sua organização ainda não usa o Reuniva?</span><Link href="/cadastro">Cadastre-se</Link></div>
         </div>
       </section>
     </main>

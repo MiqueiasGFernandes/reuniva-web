@@ -22,6 +22,7 @@ Copie `.env.example` para `.env.local` e ajuste `REUNIVA_API_URL` quando a API n
 
 ```bash
 npm run dev        # desenvolvimento
+npm run dev:test   # desenvolvimento para E2E, com autopreenchimento de teste
 npm run build      # build de produção
 npm run start      # servidor de produção
 npm run lint       # análise estática
@@ -31,6 +32,9 @@ npm run e2e         # testes E2E headless (Next.js e API devem estar executando)
 npm run e2e:open    # abre o runner interativo do Cypress
 npm run fake:api   # API fake contratual em http://127.0.0.1:8000
 ```
+
+O botão `Preencher com dados de teste` só é renderizado em `NODE_ENV=test` ou durante
+`npm run dev:test`. A proteção bloqueia explicitamente o recurso quando `NODE_ENV=production`.
 
 ## API fake para testes
 
