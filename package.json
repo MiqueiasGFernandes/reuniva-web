@@ -12,15 +12,22 @@
   "scripts": {
     "dev": "next dev",
     "dev:test": "REUNIVA_TEST_AUTOFILL=true next dev",
+    "dev:e2e": "REUNIVA_TEST_AUTOFILL=true REUNIVA_API_URL=http://127.0.0.1:8011 next dev --hostname 127.0.0.1 --port 3100",
     "build": "next build",
     "fake:api": "node --experimental-strip-types tests/fakes/reuniva-api-fake-server.cli.ts",
+    "fake:api:e2e": "FAKE_API_PORT=8011 npm run fake:api",
     "start": "next start",
     "e2e": "cypress run",
+    "e2e:chrome": "env -u ELECTRON_RUN_AS_NODE -u LD_LIBRARY_PATH cypress run --browser chrome --posix-exit-codes",
+    "e2e:ci": "CYPRESS_BASE_URL=http://127.0.0.1:3100 start-test fake:api:e2e http-get://127.0.0.1:8011/health dev:e2e http://127.0.0.1:3100 e2e:chrome",
     "e2e:open": "cypress open",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "verify:commit": "npm run lint:fix && npm run build && npm test && npm run e2e:ci",
+    "prepare": "husky"
   },
   "dependencies": {
     "next": "16.2.12",
@@ -34,6 +41,8 @@
     "cypress": "^15.19.0",
     "eslint": "^9.39.2",
     "eslint-config-next": "16.2.12",
+    "husky": "^9.1.7",
+    "start-server-and-test": "^3.0.11",
     "typescript": "^5",
     "vitest": "^4.1.10"
   }

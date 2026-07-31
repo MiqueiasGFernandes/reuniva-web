@@ -26,12 +26,20 @@ npm run dev:test   # desenvolvimento para E2E, com autopreenchimento de teste
 npm run build      # build de produção
 npm run start      # servidor de produção
 npm run lint       # análise estática
+npm run lint:fix   # corrige automaticamente problemas de lint
 npm run typecheck  # verificação de tipos
 npm test           # testes automatizados
-npm run e2e         # testes E2E headless (Next.js e API devem estar executando)
-npm run e2e:open    # abre o runner interativo do Cypress
+npm run e2e        # testes E2E headless (Next.js e API devem estar executando)
+npm run e2e:chrome # testes E2E headless no Chrome
+npm run e2e:ci     # inicia ambiente isolado e executa todos os testes E2E
+npm run e2e:open   # abre o runner interativo do Cypress
 npm run fake:api   # API fake contratual em http://127.0.0.1:8000
+npm run verify:commit # lint com correção, build, testes unitários e E2E
 ```
+
+O Husky executa `npm run verify:commit` no hook `pre-commit`. O E2E isolado remove variáveis de
+execução binária herdadas por clientes Git gráficos, usa Chrome headless e reserva temporariamente as
+portas `3100` para o Next.js e `8011` para a API fake, encerrando ambos ao concluir.
 
 O botão `Preencher com dados de teste` só é renderizado em `NODE_ENV=test` ou durante
 `npm run dev:test`. A proteção bloqueia explicitamente o recurso quando `NODE_ENV=production`.
