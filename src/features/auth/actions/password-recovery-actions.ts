@@ -1,5 +1,6 @@
 "use server";
 
+import { getReunivaApiBaseUrl } from "@/config/reuniva-api";
 import {
   validatePasswordRecoveryEmail,
   validatePasswordResetInput,
@@ -8,7 +9,6 @@ import {
 } from "../schemas/password-recovery-schema";
 import { requestPasswordReset } from "../services/request-password-reset";
 import { resetPassword } from "../services/reset-password";
-import { getAuthApiBaseUrl } from "../services/auth-api-url";
 
 export type RequestPasswordResetActionState = Readonly<{
   status: "idle" | "error" | "success";
@@ -51,7 +51,7 @@ export async function requestPasswordResetAction(
     };
   }
 
-  const result = await requestPasswordReset(validation.data, { apiBaseUrl: getAuthApiBaseUrl() });
+  const result = await requestPasswordReset(validation.data, { apiBaseUrl: getReunivaApiBaseUrl() });
   if (!result.ok) {
     return {
       status: "error",
@@ -87,7 +87,7 @@ export async function resetPasswordAction(
     };
   }
 
-  const result = await resetPassword(validation.data, { apiBaseUrl: getAuthApiBaseUrl() });
+  const result = await resetPassword(validation.data, { apiBaseUrl: getReunivaApiBaseUrl() });
   if (result.ok) {
     return { status: "success", message: "Senha redefinida com segurança." };
   }

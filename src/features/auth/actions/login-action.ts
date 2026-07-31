@@ -1,8 +1,8 @@
 "use server";
 
 import { cookies } from "next/headers";
+import { getReunivaApiBaseUrl } from "@/config/reuniva-api";
 import { authenticate } from "../services/authenticate";
-import { getAuthApiBaseUrl } from "../services/auth-api-url";
 import { validateLoginInput } from "../schemas/login-schema";
 
 export type LoginActionState = Readonly<{
@@ -36,7 +36,7 @@ export async function loginAction(
     };
   }
 
-  const result = await authenticate(validation.data, { apiBaseUrl: getAuthApiBaseUrl() });
+  const result = await authenticate(validation.data, { apiBaseUrl: getReunivaApiBaseUrl() });
   if (!result.ok) {
     return { status: "error", message: failureMessages[result.reason] };
   }

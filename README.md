@@ -16,7 +16,8 @@ npm run dev
 Abra [http://localhost:3000](http://localhost:3000).
 
 Copie `.env.example` para `.env.local` e ajuste `REUNIVA_API_URL` quando a API não estiver em
-`http://localhost:8000`. Em produção, essa variável é obrigatória.
+`http://localhost:8000`. Em produção, o padrão é `https://reuniva-api.onrender.com`; configure a
+variável no ambiente de deployment somente quando precisar sobrescrever esse endereço.
 
 ## Comandos
 

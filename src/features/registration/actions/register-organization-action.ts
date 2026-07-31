@@ -1,5 +1,6 @@
 "use server";
 
+import { getReunivaApiBaseUrl } from "@/config/reuniva-api";
 import { validateRegistrationInput, type RegistrationFieldErrors, type RegistrationFormInput } from "../schemas/registration-schema";
 import { registerOrganization } from "../services/register-organization";
 
@@ -9,13 +10,6 @@ export type RegistrationActionState = Readonly<{
   fields?: RegistrationFieldErrors;
   values?: Partial<Omit<RegistrationFormInput, "password" | "passwordConfirmation">>;
 }>;
-
-function apiBaseUrl(): string {
-  const configured = process.env.REUNIVA_API_URL?.trim();
-  if (configured) return configured;
-  if (process.env.NODE_ENV !== "production") return "http://localhost:8000";
-  throw new Error("REUNIVA_API_URL must be configured in production.");
-}
 
 function readForm(formData: FormData): RegistrationFormInput {
   const text = (name: string) => String(formData.get(name) ?? "");
@@ -49,7 +43,7 @@ export async function registerOrganizationAction(
   const validation = validateRegistrationInput(input);
   if (!validation.ok) return { status: "error", message: "Revise os campos indicados.", fields: validation.fields, values };
 
-  const result = await registerOrganization(validation.data, { apiBaseUrl: apiBaseUrl() });
+  const result = await registerOrganization(validation.data, { apiBaseUrl: getReunivaApiBaseUrl() });
   if (result.ok) return { status: "success", message: "Organização criada. Verifique seu e-mail para ativar o acesso." };
   if (result.reason === "email_already_exists") return { status: "error", message: "Revise os campos indicados.", fields: { administratorEmail: "Já existe uma conta com este e-mail." }, values };
   if (result.reason === "slug_already_exists") return { status: "error", message: "Revise os campos indicados.", fields: { slug: "Este endereço público já está em uso." }, values };
