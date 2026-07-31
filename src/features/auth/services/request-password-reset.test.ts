@@ -7,6 +7,7 @@ describe("requestPasswordReset", () => {
 
     await expect(requestPasswordReset(
       { email: "pessoa@example.com" },
+      "captcha-token",
       { apiBaseUrl: "http://localhost:8000/", fetcher },
     )).resolves.toEqual({ ok: true });
 
@@ -14,7 +15,7 @@ describe("requestPasswordReset", () => {
       "http://localhost:8000/api/v1/auth/forgot-password",
       expect.objectContaining({
         method: "POST",
-        body: JSON.stringify({ email: "pessoa@example.com" }),
+        body: JSON.stringify({ email: "pessoa@example.com", captcha_token: "captcha-token" }),
         cache: "no-store",
       }),
     );
@@ -27,6 +28,7 @@ describe("requestPasswordReset", () => {
 
     await expect(requestPasswordReset(
       { email: "pessoa@example.com" },
+      "captcha-token",
       { apiBaseUrl: "http://localhost:8000", fetcher },
     )).resolves.toEqual({ ok: false, reason: "rate_limited" });
   });
@@ -36,6 +38,7 @@ describe("requestPasswordReset", () => {
 
     await expect(requestPasswordReset(
       { email: "pessoa@example.com" },
+      "captcha-token",
       { apiBaseUrl: "http://localhost:8000", fetcher },
     )).resolves.toEqual({ ok: false, reason: "unexpected_response" });
   });

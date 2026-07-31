@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { TurnstileWidget } from "@/features/security/components/turnstile-widget";
 import { useLoginForm } from "../../hooks/use-login-form";
 import emailIcon from "../../assets/email-icon.svg";
 import lockIcon from "../../assets/lock-icon.svg";
@@ -41,6 +42,7 @@ export function LoginForm() {
         </label>
         <Link className={styles.secondaryAction} href="/recuperar-senha">Esqueci minha senha</Link>
       </div>
+      <TurnstileWidget action="login" />
       <SubmitButton pending={isPending} />
       {state.message ? (
         <p

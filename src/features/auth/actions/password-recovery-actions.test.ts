@@ -22,6 +22,7 @@ describe("password recovery actions", () => {
     requestPasswordResetMock.mockResolvedValue({ ok: true });
     const formData = new FormData();
     formData.set("email", " PESSOA@EXAMPLE.COM ");
+    formData.set("captchaToken", "test-token");
 
     await expect(requestPasswordResetAction({ status: "idle" }, formData)).resolves.toEqual({
       status: "success",
@@ -30,6 +31,7 @@ describe("password recovery actions", () => {
     });
     expect(requestPasswordResetMock).toHaveBeenCalledWith(
       { email: "pessoa@example.com" },
+      "test-token",
       expect.objectContaining({ apiBaseUrl: expect.any(String) }),
     );
   });

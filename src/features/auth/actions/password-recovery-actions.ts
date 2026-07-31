@@ -1,6 +1,7 @@
 "use server";
 
 import { getReunivaApiBaseUrl } from "@/config/reuniva-api";
+import { readTurnstileToken } from "@/features/security/turnstile-token";
 import {
   validatePasswordRecoveryEmail,
   validatePasswordResetInput,
@@ -24,6 +25,7 @@ export type ResetPasswordActionState = Readonly<{
 }>;
 
 const requestFailureMessages = {
+  human_challenge_failed: "Refaça a verificação de segurança e tente novamente.",
   rate_limited: "Muitas solicitações. Aguarde um momento e tente novamente.",
   unexpected_response: "Não foi possível solicitar a recuperação. Tente novamente.",
   unavailable: "O serviço está indisponível no momento. Tente novamente mais tarde.",
@@ -51,7 +53,12 @@ export async function requestPasswordResetAction(
     };
   }
 
-  const result = await requestPasswordReset(validation.data, { apiBaseUrl: getReunivaApiBaseUrl() });
+  const captchaToken = readTurnstileToken(formData);
+  if (!captchaToken) {
+    return { status: "error", message: "Conclua a verificação de segurança.", email };
+  }
+
+  const result = await requestPasswordReset(validation.data, captchaToken, { apiBaseUrl: getReunivaApiBaseUrl() });
   if (!result.ok) {
     return {
       status: "error",

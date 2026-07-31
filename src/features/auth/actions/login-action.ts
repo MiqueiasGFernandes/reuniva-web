@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { getReunivaApiBaseUrl } from "@/config/reuniva-api";
+import { readTurnstileToken } from "@/features/security/turnstile-token";
 import { authenticate } from "../services/authenticate";
 import { validateLoginInput } from "../schemas/login-schema";
 
@@ -14,6 +15,7 @@ export type LoginActionState = Readonly<{
 const failureMessages = {
   invalid_credentials: "Usuário ou senha incorretos.",
   email_not_verified: "Confirme seu e-mail antes de entrar.",
+  human_challenge_failed: "Refaça a verificação de segurança e tente novamente.",
   rate_limited: "Muitas tentativas. Aguarde um momento e tente novamente.",
   unexpected_response: "Não foi possível concluir o login. Tente novamente.",
   unavailable: "O serviço está indisponível no momento. Tente novamente mais tarde.",
@@ -36,7 +38,12 @@ export async function loginAction(
     };
   }
 
-  const result = await authenticate(validation.data, { apiBaseUrl: getReunivaApiBaseUrl() });
+  const captchaToken = readTurnstileToken(formData);
+  if (!captchaToken) {
+    return { status: "error", message: "Conclua a verificação de segurança." };
+  }
+
+  const result = await authenticate(validation.data, captchaToken, { apiBaseUrl: getReunivaApiBaseUrl() });
   if (!result.ok) {
     return { status: "error", message: failureMessages[result.reason] };
   }

@@ -19,6 +19,7 @@ export type AuthenticationResult =
       reason:
         | "invalid_credentials"
         | "email_not_verified"
+        | "human_challenge_failed"
         | "rate_limited"
         | "unexpected_response"
         | "unavailable";
@@ -56,6 +57,7 @@ function readRefreshToken(setCookie: string | null): string | null {
 
 export async function authenticate(
   input: LoginInput,
+  captchaToken: string,
   dependencies: AuthenticateDependencies,
 ): Promise<AuthenticationResult> {
   const fetcher = dependencies.fetcher ?? fetch;
@@ -66,7 +68,7 @@ export async function authenticate(
       {
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify(input),
+        body: JSON.stringify({ ...input, captcha_token: captchaToken }),
         cache: "no-store",
       },
     );
@@ -90,6 +92,9 @@ export async function authenticate(
     }
     if (response.status === 429 && code === "AUTH_RATE_LIMIT_EXCEEDED") {
       return { ok: false, reason: "rate_limited" };
+    }
+    if (response.status === 422 && code === "HUMAN_CHALLENGE_FAILED") {
+      return { ok: false, reason: "human_challenge_failed" };
     }
 
     return { ok: false, reason: "unexpected_response" };

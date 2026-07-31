@@ -5,6 +5,7 @@ type RegistrationFailure =
   | "slug_already_exists"
   | "document_already_exists"
   | "invalid_data"
+  | "human_challenge_failed"
   | "rate_limited"
   | "unexpected_response"
   | "unavailable";
@@ -43,19 +44,20 @@ const conflictReasons: Readonly<Record<string, RegistrationFailure>> = {
   CHURCH_DOCUMENT_ALREADY_EXISTS: "document_already_exists",
 };
 
-export async function registerOrganization(input: RegistrationRequest, dependencies: Dependencies): Promise<RegistrationResult> {
+export async function registerOrganization(input: RegistrationRequest, captchaToken: string, dependencies: Dependencies): Promise<RegistrationResult> {
   const fetcher = dependencies.fetcher ?? fetch;
   try {
     const response = await fetcher(`${dependencies.apiBaseUrl.replace(/\/$/, "")}/api/v1/churches`, {
       method: "POST",
       headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify(input),
+      body: JSON.stringify({ ...input, captcha_token: captchaToken }),
       cache: "no-store",
     });
     const body: unknown = await response.json().catch(() => null);
     if (response.status === 201) return isSuccessBody(body) ? { ok: true } : { ok: false, reason: "unexpected_response" };
     const code = readErrorCode(body);
     if (response.status === 409 && code && conflictReasons[code]) return { ok: false, reason: conflictReasons[code] };
+    if (response.status === 422 && code === "HUMAN_CHALLENGE_FAILED") return { ok: false, reason: "human_challenge_failed" };
     if (response.status === 422) return { ok: false, reason: "invalid_data" };
     if (response.status === 429) return { ok: false, reason: "rate_limited" };
     return { ok: false, reason: "unexpected_response" };

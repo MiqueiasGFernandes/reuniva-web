@@ -1,6 +1,7 @@
 "use server";
 
 import { getReunivaApiBaseUrl } from "@/config/reuniva-api";
+import { readTurnstileToken } from "@/features/security/turnstile-token";
 import { validateRegistrationInput, type RegistrationFieldErrors, type RegistrationFormInput } from "../schemas/registration-schema";
 import { registerOrganization } from "../services/register-organization";
 
@@ -26,6 +27,7 @@ function readForm(formData: FormData): RegistrationFormInput {
 }
 
 const generalMessages = {
+  human_challenge_failed: "Refaça a verificação de segurança e tente novamente.",
   invalid_data: "Alguns dados foram recusados. Revise o formulário e tente novamente.",
   rate_limited: "Muitas tentativas. Aguarde um momento e tente novamente.",
   unexpected_response: "Não foi possível concluir o cadastro. Tente novamente.",
@@ -43,7 +45,10 @@ export async function registerOrganizationAction(
   const validation = validateRegistrationInput(input);
   if (!validation.ok) return { status: "error", message: "Revise os campos indicados.", fields: validation.fields, values };
 
-  const result = await registerOrganization(validation.data, { apiBaseUrl: getReunivaApiBaseUrl() });
+  const captchaToken = readTurnstileToken(formData);
+  if (!captchaToken) return { status: "error", message: "Conclua a verificação de segurança.", values };
+
+  const result = await registerOrganization(validation.data, captchaToken, { apiBaseUrl: getReunivaApiBaseUrl() });
   if (result.ok) return { status: "success", message: "Organização criada. Verifique seu e-mail para ativar o acesso." };
   if (result.reason === "email_already_exists") return { status: "error", message: "Revise os campos indicados.", fields: { administratorEmail: "Já existe uma conta com este e-mail." }, values };
   if (result.reason === "slug_already_exists") return { status: "error", message: "Revise os campos indicados.", fields: { slug: "Este endereço público já está em uso." }, values };

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { TurnstileWidget } from "@/features/security/components/turnstile-widget";
 import { RegistrationTimeZone, registrationTimeZoneOptions } from "../../../enums/registration-time-zone";
 import { RegistrationField } from "../../molecules/registration-field/registration-field";
 import { RegistrationProgress } from "../../molecules/registration-progress/registration-progress";
@@ -69,6 +70,7 @@ export function RegistrationForm({ testData }: Readonly<{ testData?: Registratio
         <RegistrationField label="Confirmar senha" name="passwordConfirmation" type="password" placeholder="Repita a senha" minLength={10} maxLength={128} required autoComplete="new-password" error={fields.passwordConfirmation} />
         <label className={styles.terms}><input type="checkbox" name="termsAccepted" defaultChecked={values.termsAccepted} required aria-invalid={Boolean(fields.termsAccepted)} /><span>Li e aceito os Termos de Uso e a Política de Privacidade.</span></label>
         {fields.termsAccepted && <span className={styles.error}>{fields.termsAccepted}</span>}
+        <TurnstileWidget action="registration" />
       </fieldset>
 
       {state.status === "error" && state.message && <p className={styles.formError} role="alert">{state.message}</p>}

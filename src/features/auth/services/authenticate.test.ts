@@ -15,6 +15,7 @@ describe("authenticate", () => {
 
     const result = await authenticate(
       { email: "admin@example.com", password: "secret" },
+      "captcha-token",
       { apiBaseUrl: "http://localhost:8000", fetcher },
     );
 
@@ -22,7 +23,7 @@ describe("authenticate", () => {
       "http://localhost:8000/api/v1/auth/login",
       expect.objectContaining({
         method: "POST",
-        body: JSON.stringify({ email: "admin@example.com", password: "secret" }),
+        body: JSON.stringify({ email: "admin@example.com", password: "secret", captcha_token: "captcha-token" }),
       }),
     );
     expect(result).toEqual({
@@ -44,6 +45,7 @@ describe("authenticate", () => {
     await expect(
       authenticate(
         { email: "admin@example.com", password: "wrong" },
+        "captcha-token",
         { apiBaseUrl: "http://localhost:8000", fetcher },
       ),
     ).resolves.toEqual({ ok: false, reason: "invalid_credentials" });
@@ -57,8 +59,21 @@ describe("authenticate", () => {
     await expect(
       authenticate(
         { email: "admin@example.com", password: "secret" },
+        "captcha-token",
         { apiBaseUrl: "http://localhost:8000", fetcher },
       ),
     ).resolves.toEqual({ ok: false, reason: "unexpected_response" });
+  });
+
+  it("traduz a rejeição da verificação de segurança", async () => {
+    const fetcher = vi.fn(async () => new Response(JSON.stringify({
+      error: { code: "HUMAN_CHALLENGE_FAILED", message: "Invalid challenge" },
+    }), { status: 422 }));
+
+    await expect(authenticate(
+      { email: "admin@example.com", password: "secret" },
+      "invalid-token",
+      { apiBaseUrl: "http://localhost:8000", fetcher },
+    )).resolves.toEqual({ ok: false, reason: "human_challenge_failed" });
   });
 });

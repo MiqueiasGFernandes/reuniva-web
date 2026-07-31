@@ -18,6 +18,7 @@ function validFormData(): FormData {
   };
   for (const [key, value] of Object.entries(values)) formData.set(key, value);
   formData.set("termsAccepted", "on");
+  formData.set("captchaToken", "test-token");
   return formData;
 }
 

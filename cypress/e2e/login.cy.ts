@@ -22,4 +22,15 @@ describe("login", () => {
       .should("be.visible")
       .and("contain.text", "Usuário ou senha incorretos.");
   });
+
+  it("não envia o login sem a verificação de segurança", () => {
+    cy.get('input[name="email"]').type("admin@reuniva.test");
+    cy.get('input[name="password"]').type("SenhaSegura123");
+    cy.get('input[name="captchaToken"]').invoke("remove");
+    cy.contains("button", "Entrar").click();
+
+    cy.get('[role="alert"]')
+      .should("be.visible")
+      .and("contain.text", "Conclua a verificação de segurança.");
+  });
 });

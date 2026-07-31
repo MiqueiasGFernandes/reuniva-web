@@ -19,6 +19,10 @@ Copie `.env.example` para `.env.local` e ajuste `REUNIVA_API_URL` quando a API n
 `http://localhost:8000`. Em produção, o padrão é `https://reuniva-api.onrender.com`; configure a
 variável no ambiente de deployment somente quando precisar sobrescrever esse endereço.
 
+Configure `NEXT_PUBLIC_TURNSTILE_SITE_KEY` com a sitekey pública do widget Cloudflare Turnstile.
+Em produção ela é necessária para login, cadastro e solicitação de recuperação de senha. Ambientes
+locais e E2E sem a variável usam somente o token controlado do fake, sem chamar o Cloudflare.
+
 ## Comandos
 
 ```bash

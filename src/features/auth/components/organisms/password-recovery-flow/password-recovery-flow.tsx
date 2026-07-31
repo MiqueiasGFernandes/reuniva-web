@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { TurnstileWidget } from "@/features/security/components/turnstile-widget";
 import coralDot from "../../../assets/coral-dot.svg";
 import emailIcon from "../../../assets/email-icon.svg";
 import eyeIcon from "../../../assets/eye-icon.svg";
@@ -43,6 +44,7 @@ export function RequestPasswordResetFlow() {
         <Link className={`${authStyles.submit} ${styles.primaryLink}`} href="/">Voltar ao login</Link>
         <form className={styles.resend} action={action}>
           <input type="hidden" name="email" value={state.email} />
+          <TurnstileWidget action="password_recovery" />
           <span>Não recebeu o e-mail?</span>
           <button className={styles.inlineAction} type="submit" disabled={isPending}>
             {isPending ? "Reenviando…" : "Reenviar link"}
@@ -85,6 +87,7 @@ export function RequestPasswordResetFlow() {
           </div>
           {state.fields?.email ? <p className={authStyles.fieldError} id="recovery-email-error">{state.fields.email}</p> : null}
         </div>
+        <TurnstileWidget action="password_recovery" />
         <button className={authStyles.submit} type="submit" disabled={isPending}>
           {isPending ? "Enviando…" : "Enviar link"}
         </button>

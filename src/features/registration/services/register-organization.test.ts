@@ -46,7 +46,7 @@ describe("registerOrganization", () => {
       }), { status: 201, headers: { "content-type": "application/json" } }),
     );
 
-    await expect(registerOrganization(request, { apiBaseUrl: "http://api.test", fetcher }))
+    await expect(registerOrganization(request, "captcha-token", { apiBaseUrl: "http://api.test", fetcher }))
       .resolves.toEqual({ ok: true });
   });
 
@@ -57,7 +57,7 @@ describe("registerOrganization", () => {
       }),
     );
 
-    await expect(registerOrganization(request, { apiBaseUrl: "http://api.test", fetcher }))
+    await expect(registerOrganization(request, "captcha-token", { apiBaseUrl: "http://api.test", fetcher }))
       .resolves.toEqual({ ok: false, reason: "email_already_exists" });
   });
 });

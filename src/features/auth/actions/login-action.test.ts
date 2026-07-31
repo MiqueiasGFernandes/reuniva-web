@@ -22,6 +22,7 @@ describe("loginAction", () => {
     const formData = new FormData();
     formData.set("email", "admin@example.com");
     formData.set("password", "incorreta");
+    formData.set("captchaToken", "test-token");
 
     await expect(loginAction({ status: "idle" }, formData)).resolves.toEqual({
       status: "error",
