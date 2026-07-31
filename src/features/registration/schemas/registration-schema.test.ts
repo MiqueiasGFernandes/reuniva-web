@@ -73,4 +73,16 @@ describe("validateRegistrationInput", () => {
       fields: { timezone: "Selecione um fuso horário válido." },
     });
   });
+
+  it.each(["12.345.678/0001-90", "11.111.111/1111-11"])(
+    "rejeita o CNPJ inválido %s",
+    (document) => {
+      const result = validateRegistrationInput({ ...validInput, document });
+
+      expect(result).toEqual({
+        ok: false,
+        fields: { document: "Informe um CNPJ válido." },
+      });
+    },
+  );
 });

@@ -76,6 +76,26 @@ function phoneIsValid(value: string): boolean {
   return digits.length >= 8 && digits.length <= 15;
 }
 
+function cnpjCheckDigit(base: string, weights: readonly number[]): string {
+  const remainder = [...base].reduce(
+    (total, digit, index) => total + Number(digit) * weights[index],
+    0,
+  ) % 11;
+
+  return remainder < 2 ? "0" : String(11 - remainder);
+}
+
+function cnpjIsValid(value: string): boolean {
+  const digits = value.replace(/\D/g, "");
+  if (digits.length !== 14 || /^(\d)\1{13}$/.test(digits)) return false;
+
+  const base = digits.slice(0, 12);
+  const firstDigit = cnpjCheckDigit(base, [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+  const secondDigit = cnpjCheckDigit(`${base}${firstDigit}`, [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+
+  return digits.endsWith(`${firstDigit}${secondDigit}`);
+}
+
 export function validateRegistrationInput(input: RegistrationFormInput): RegistrationValidation {
   const fields: RegistrationFieldErrors = {};
   const officialName = normalized(input.officialName);
@@ -88,7 +108,7 @@ export function validateRegistrationInput(input: RegistrationFormInput): Registr
   if (!hasLength(officialName, 3, 150)) fields.officialName = "Informe o nome oficial (3 a 150 caracteres).";
   if (!hasLength(displayName, 2, 100)) fields.displayName = "Informe o nome de exibição (2 a 100 caracteres).";
   if (!hasLength(slug, 3, 60) || !slugPattern.test(slug)) fields.slug = "Use letras, números e hífens na URL personalizada.";
-  if (input.document && input.document.replace(/\D/g, "").length !== 14) fields.document = "Informe um CNPJ com 14 dígitos.";
+  if (input.document && !cnpjIsValid(input.document)) fields.document = "Informe um CNPJ válido.";
   if (!isRegistrationTimeZone(input.timezone.trim())) fields.timezone = "Selecione um fuso horário válido.";
   if (!emailPattern.test(institutionalEmail) || institutionalEmail.length > 254) fields.institutionalEmail = "Informe um e-mail institucional válido.";
   if (!phoneIsValid(input.institutionalPhone)) fields.institutionalPhone = "Informe um telefone com DDD e código do país.";
