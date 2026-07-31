@@ -18,6 +18,14 @@ afterEach(async () => {
 });
 
 describe("ReunivaApiFakeServer", () => {
+  it("expõe a prontidão necessária para a suíte E2E isolada", async () => {
+    const server = await startServer();
+    const response = await fetch(`${server.url}/health`);
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ status: "ok" });
+  });
+
   it("reproduz login, cookie HttpOnly e identidade autenticada", async () => {
     const server = await startServer();
 
@@ -111,6 +119,32 @@ describe("ReunivaApiFakeServer", () => {
         status: "pending_email_verification",
         email_verification_required: true,
       },
+    });
+  });
+
+  it("redefine a senha com token de uso único e revoga seu reuso", async () => {
+    const server = await startServer();
+    const request = await fetch(`${server.url}/api/v1/auth/forgot-password`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: server.fixtures.verifiedCredentials.email }),
+    });
+    expect(request.status).toBe(204);
+
+    const reset = () => fetch(`${server.url}/api/v1/auth/reset-password`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        token: server.fixtures.passwordResetToken,
+        new_password: "NovaSenhaSegura123",
+      }),
+    });
+
+    expect((await reset()).status).toBe(204);
+    const reused = await reset();
+    expect(reused.status).toBe(401);
+    expect(await reused.json()).toMatchObject({
+      error: { code: "AUTH_PASSWORD_RESET_TOKEN_INVALID" },
     });
   });
 

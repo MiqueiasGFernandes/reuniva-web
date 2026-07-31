@@ -167,6 +167,7 @@ export function createReunivaApiFakeServer(): ReunivaApiFakeServer {
   const registeredEmails = new Set<string>();
   const registeredSlugs = new Set<string>();
   const registeredDocuments = new Set<string>();
+  let passwordResetTokenAvailable = false;
 
   function reset(): void {
     users.clear();
@@ -176,6 +177,7 @@ export function createReunivaApiFakeServer(): ReunivaApiFakeServer {
     registeredEmails.clear();
     registeredSlugs.clear();
     registeredDocuments.clear();
+    passwordResetTokenAvailable = false;
     users.set(currentUser.email, {
       currentUser,
       password: reunivaApiFixtures.verifiedCredentials.password,
@@ -257,6 +259,11 @@ export function createReunivaApiFakeServer(): ReunivaApiFakeServer {
       return;
     }
 
+    if (method === "GET" && path === "/health") {
+      send(response, { status: 200, body: { status: "ok" } });
+      return;
+    }
+
     const queued = takeQueuedResponse(method, path);
     if (queued) {
       send(response, queued);
@@ -319,15 +326,23 @@ export function createReunivaApiFakeServer(): ReunivaApiFakeServer {
       return;
     }
 
-    if (method === "POST" && (path === "/api/v1/auth/verify-email/resend" || path === "/api/v1/auth/forgot-password")) {
+    if (method === "POST" && path === "/api/v1/auth/verify-email/resend") {
       await readJson(request);
+      send(response, { status: 204 });
+      return;
+    }
+
+    if (method === "POST" && path === "/api/v1/auth/forgot-password") {
+      const body = await readJson(request);
+      const email = isObject(body) && typeof body.email === "string" ? body.email.toLowerCase() : "";
+      passwordResetTokenAvailable = email === currentUser.email;
       send(response, { status: 204 });
       return;
     }
 
     if (method === "POST" && path === "/api/v1/auth/reset-password") {
       const body = await readJson(request);
-      if (!isObject(body) || body.token !== RESET_TOKEN) {
+      if (!isObject(body) || body.token !== RESET_TOKEN || !passwordResetTokenAvailable) {
         send(response, { status: 401, body: authenticationError("AUTH_PASSWORD_RESET_TOKEN_INVALID", "Token de recuperação inválido.") });
         return;
       }
@@ -338,6 +353,7 @@ export function createReunivaApiFakeServer(): ReunivaApiFakeServer {
       const user = users.get(currentUser.email);
       if (user) user.password = body.new_password;
       for (const session of sessions.values()) if (session.userId === USER_ID) session.revoked = true;
+      passwordResetTokenAvailable = false;
       send(response, { status: 204 });
       return;
     }

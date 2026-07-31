@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { authenticate } from "../services/authenticate";
+import { getAuthApiBaseUrl } from "../services/auth-api-url";
 import { validateLoginInput } from "../schemas/login-schema";
 
 export type LoginActionState = Readonly<{
@@ -9,13 +10,6 @@ export type LoginActionState = Readonly<{
   message?: string;
   fields?: Readonly<{ email?: string; password?: string }>;
 }>;
-
-function getApiBaseUrl(): string {
-  const configuredUrl = process.env.REUNIVA_API_URL?.trim();
-  if (configuredUrl) return configuredUrl;
-  if (process.env.NODE_ENV !== "production") return "http://localhost:8000";
-  throw new Error("REUNIVA_API_URL must be configured in production.");
-}
 
 const failureMessages = {
   invalid_credentials: "Usuário ou senha incorretos.",
@@ -42,7 +36,7 @@ export async function loginAction(
     };
   }
 
-  const result = await authenticate(validation.data, { apiBaseUrl: getApiBaseUrl() });
+  const result = await authenticate(validation.data, { apiBaseUrl: getAuthApiBaseUrl() });
   if (!result.ok) {
     return { status: "error", message: failureMessages[result.reason] };
   }

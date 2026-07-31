@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLoginForm } from "../../hooks/use-login-form";
 import emailIcon from "../../assets/email-icon.svg";
 import lockIcon from "../../assets/lock-icon.svg";
@@ -38,7 +39,7 @@ export function LoginForm() {
           <input type="checkbox" />
           <span>Lembrar de mim</span>
         </label>
-        <span className={styles.secondaryAction}>Esqueci minha senha</span>
+        <Link className={styles.secondaryAction} href="/recuperar-senha">Esqueci minha senha</Link>
       </div>
       <SubmitButton pending={isPending} />
       {state.message ? (
