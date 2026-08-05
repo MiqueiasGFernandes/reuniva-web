@@ -36,5 +36,6 @@ Leia somente o necessário para a tarefa, nesta ordem:
 - [`implement-reuniva-frontend`](skills/implement-reuniva-frontend/SKILL.md): criar ou alterar funcionalidades Next.js/React.
 - [`implement-figma-api-feature`](skills/implement-figma-api-feature/SKILL.md): implementar funcionalidades a partir do protótipo do Figma e do contrato OpenAPI canônico.
 - [`review-reuniva-frontend`](skills/review-reuniva-frontend/SKILL.md): revisar alterações, bugs, acessibilidade, desempenho e aderência arquitetural.
+- [`add-github-workflows`](skills/add-github-workflows/SKILL.md): criar e adaptar workflows do GitHub Actions e a automação entre `feature/*`, `develop` e `main`.
 
 Se nenhuma skill se aplicar, siga o contexto compartilhado e os padrões já presentes no código. O código existente prevalece sobre exemplos genéricos, exceto quando contradizer uma regra explícita deste diretório.

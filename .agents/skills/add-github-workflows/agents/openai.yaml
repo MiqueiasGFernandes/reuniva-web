@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adicionar workflows GitHub"
+  short_description: "Cria automações GitHub Actions consistentes"
+  default_prompt: "Use $add-github-workflows para adicionar ou ajustar workflows GitHub Actions neste repositório."
