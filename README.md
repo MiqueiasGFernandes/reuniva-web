@@ -23,6 +23,19 @@ Configure `NEXT_PUBLIC_TURNSTILE_SITE_KEY` com a sitekey pública do widget Clou
 Em produção ela é necessária para login, cadastro e solicitação de recuperação de senha. Ambientes
 locais e E2E sem a variável usam somente o token controlado do fake, sem chamar o Cloudflare.
 
+## Deploy no Cloudflare Workers
+
+Este projeto usa OpenNext. Uma build Next.js comum (`npm run build`) gera apenas `.next` e não
+produz o Worker esperado em `.open-next/worker.js`.
+
+Em **Workers & Pages > reuniva-web > Settings > Build**, configure:
+
+- Build command: `npm run build:cloudflare`
+- Deploy command: `npm run deploy:cloudflare`
+
+O comando de deploy também executa a build OpenNext para permanecer seguro quando for chamado
+isoladamente pelo Cloudflare Workers Builds.
+
 ## Comandos
 
 ```bash
