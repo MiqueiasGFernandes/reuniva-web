@@ -55,15 +55,22 @@ describe("cadastro de organização", () => {
     cy.get('select[name="timezone"]').select("America/Manaus").should("have.value", "America/Manaus");
   });
 
-  it("impede o cadastro com dígitos verificadores de CNPJ inválidos", () => {
+  it("exibe o erro de CNPJ inválido antes de avançar para o próximo passo", () => {
     cy.contains("button", "Preencher com dados de teste").click();
     cy.get('input[name="document"]').clear().type("12345678000190");
-    cy.contains("button", "Continuar").click().click().click();
-    cy.contains("button", "Criar organização").click();
+    cy.contains("button", "Continuar").click();
 
-    cy.get('[role="alert"]').should("contain.text", "Revise os campos indicados");
     cy.contains("Informe um CNPJ válido.").should("be.visible");
-    cy.get('input[name="document"]').should("have.value", "12.345.678/0001-90");
+    cy.get('input[name="document"]')
+      .should("have.value", "12.345.678/0001-90")
+      .and("have.attr", "aria-invalid", "true")
+      .and("have.focus");
+    cy.get('fieldset[data-step="1"]').should("be.visible");
+    cy.get('fieldset[data-step="2"]').should("not.be.visible");
+
+    cy.get('input[name="document"]').clear().type("11222333000181");
+    cy.contains("button", "Continuar").click();
+    cy.get('fieldset[data-step="2"]').should("be.visible");
   });
 
   it("cadastra a organização e orienta a verificar o e-mail", () => {

@@ -267,8 +267,7 @@
 
 .passwordToggle:hover { opacity: 0.72; }
 
-.fieldError,
-.formError {
+.fieldError {
   color: #a63f3f;
   font-size: var(--type-caption-size);
   font-weight: var(--font-weight-interface);

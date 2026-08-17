@@ -1,0 +1,4 @@
+interface:
+  display_name: "Criar skill local"
+  short_description: "Cria e valida skills locais da Reuniva"
+  default_prompt: "Use $create-local-skill para criar uma nova skill local neste repositório."

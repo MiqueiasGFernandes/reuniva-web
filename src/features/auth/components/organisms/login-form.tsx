@@ -5,6 +5,7 @@ import { TurnstileWidget } from "@/features/security/components/turnstile-widget
 import { useLoginForm } from "../../hooks/use-login-form";
 import emailIcon from "../../assets/email-icon.svg";
 import lockIcon from "../../assets/lock-icon.svg";
+import { LoginErrorToast } from "../atoms/login-error-toast/login-error-toast";
 import { SubmitButton } from "../atoms/submit-button";
 import { LoginField } from "../molecules/login-field";
 import styles from "../login-page.module.css";
@@ -44,14 +45,11 @@ export function LoginForm() {
       </div>
       <TurnstileWidget action="login" />
       <SubmitButton pending={isPending} />
-      {state.message ? (
-        <p
-          className={state.status === "success" ? styles.success : styles.formError}
-          role={state.status === "error" ? "alert" : "status"}
-          aria-live="polite"
-        >
-          {state.message}
-        </p>
+      {!isPending && state.status === "error" && state.message ? (
+        <LoginErrorToast key={state.submission} message={state.message} />
+      ) : null}
+      {state.status === "success" && state.message ? (
+        <p className={styles.success} role="status" aria-live="polite">{state.message}</p>
       ) : null}
     </form>
   );

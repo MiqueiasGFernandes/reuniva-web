@@ -2,7 +2,12 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { registerOrganizationAction, type RegistrationActionState } from "../actions/register-organization-action";
-import type { RegistrationField, RegistrationFormInput } from "../schemas/registration-schema";
+import {
+  validateRegistrationDocument,
+  type RegistrationField,
+  type RegistrationFieldErrors,
+  type RegistrationFormInput,
+} from "../schemas/registration-schema";
 
 const initialState: RegistrationActionState = { status: "idle" };
 const stepByField: Readonly<Record<RegistrationField, number>> = {
@@ -15,6 +20,7 @@ const stepByField: Readonly<Record<RegistrationField, number>> = {
 
 export function useRegistrationForm(testData?: RegistrationFormInput) {
   const [localStep, setLocalStep] = useState(1);
+  const [clientFields, setClientFields] = useState<RegistrationFieldErrors>({});
   async function submitRegistration(previousState: RegistrationActionState, formData: FormData) {
     const nextState = await registerOrganizationAction(previousState, formData);
     const errorSteps = nextState.fields
@@ -40,9 +46,20 @@ export function useRegistrationForm(testData?: RegistrationFormInput) {
   function continueToNextStep() {
     const fieldset = formRef.current?.querySelector<HTMLFieldSetElement>(`fieldset[data-step="${step}"]`);
     const controls = fieldset?.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select");
-    if (controls && [...controls].every((control) => control.reportValidity())) {
-      setLocalStep(Math.min(step + 1, 4));
+    if (!controls || ![...controls].every((control) => control.reportValidity())) return;
+
+    const documentControl = formRef.current?.elements.namedItem("document");
+    const documentError = step === 1 && documentControl instanceof HTMLInputElement
+      ? validateRegistrationDocument(documentControl.value)
+      : undefined;
+
+    setClientFields(documentError ? { document: documentError } : {});
+    if (documentError) {
+      if (documentControl instanceof HTMLInputElement) documentControl.focus();
+      return;
     }
+
+    setLocalStep(Math.min(step + 1, 4));
   }
 
   function returnToPreviousStep() {
@@ -62,5 +79,5 @@ export function useRegistrationForm(testData?: RegistrationFormInput) {
     setLocalStep(1);
   }
 
-  return { formRef, state, action, isPending, step, continueToNextStep, returnToPreviousStep, autofillForTests } as const;
+  return { formRef, state, clientFields, action, isPending, step, continueToNextStep, returnToPreviousStep, autofillForTests } as const;
 }

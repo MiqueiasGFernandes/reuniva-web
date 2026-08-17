@@ -18,8 +18,8 @@ const stepCopy = {
 } as const;
 
 export function RegistrationForm({ testData }: Readonly<{ testData?: RegistrationFormInput }>) {
-  const { formRef, state, action, isPending, step, continueToNextStep, returnToPreviousStep, autofillForTests } = useRegistrationForm(testData);
-  const fields = state.fields ?? {};
+  const { formRef, state, clientFields, action, isPending, step, continueToNextStep, returnToPreviousStep, autofillForTests } = useRegistrationForm(testData);
+  const fields = { ...state.fields, ...clientFields };
   const values = state.values ?? {};
   const copy = stepCopy[step as keyof typeof stepCopy];
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateRegistrationInput } from "./registration-schema";
+import { validateRegistrationDocument, validateRegistrationInput } from "./registration-schema";
 
 const validInput = {
   officialName: " Igreja Batista Central de Jundiaí ",
@@ -85,4 +85,15 @@ describe("validateRegistrationInput", () => {
       });
     },
   );
+});
+
+describe("validateRegistrationDocument", () => {
+  it("aceita o CNPJ opcional vazio e um CNPJ válido", () => {
+    expect(validateRegistrationDocument("")).toBeUndefined();
+    expect(validateRegistrationDocument("11.222.333/0001-81")).toBeUndefined();
+  });
+
+  it("retorna a mensagem do campo para um CNPJ inválido", () => {
+    expect(validateRegistrationDocument("12.345.678/0001-90")).toBe("Informe um CNPJ válido.");
+  });
 });

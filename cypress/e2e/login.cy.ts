@@ -20,6 +20,21 @@ describe("login", () => {
 
     cy.get('[role="alert"]')
       .should("be.visible")
+      .and("contain.text", "Não foi possível entrar")
+      .and("contain.text", "Usuário ou senha incorretos.")
+      .and(($toast) => {
+        expect($toast.outerWidth()).to.be.greaterThan(300);
+        expect($toast.outerHeight()).to.be.greaterThan(64);
+      });
+
+    cy.get('[role="alert"]', { timeout: 4_000 }).should("not.exist");
+
+    cy.get('input[name="email"]').type("usuario@reuniva.test");
+    cy.get('input[name="password"]').type("senha-incorreta");
+    cy.contains("button", "Entrar").click();
+
+    cy.get('[role="alert"]')
+      .should("be.visible")
       .and("contain.text", "Usuário ou senha incorretos.");
   });
 

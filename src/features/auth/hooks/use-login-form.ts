@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { loginAction } from "../actions/login-action";
 import type { LoginActionState } from "../actions/login-action";
 
-const initialLoginState: LoginActionState = { status: "idle" };
+const initialLoginState: LoginActionState = { status: "idle", submission: 0 };
 
 export function useLoginForm() {
   const [state, action, isPending] = useActionState(loginAction, initialLoginState);

@@ -8,6 +8,7 @@ import { validateLoginInput } from "../schemas/login-schema";
 
 export type LoginActionState = Readonly<{
   status: "idle" | "error" | "success";
+  submission: number;
   message?: string;
   fields?: Readonly<{ email?: string; password?: string }>;
 }>;
@@ -22,9 +23,10 @@ const failureMessages = {
 } as const;
 
 export async function loginAction(
-  _previousState: LoginActionState,
+  previousState: LoginActionState,
   formData: FormData,
 ): Promise<LoginActionState> {
+  const submission = previousState.submission + 1;
   const validation = validateLoginInput({
     email: String(formData.get("email") ?? ""),
     password: String(formData.get("password") ?? ""),
@@ -33,6 +35,7 @@ export async function loginAction(
   if (!validation.ok) {
     return {
       status: "error",
+      submission,
       message: "Revise os campos indicados.",
       fields: validation.fields,
     };
@@ -40,12 +43,12 @@ export async function loginAction(
 
   const captchaToken = readTurnstileToken(formData);
   if (!captchaToken) {
-    return { status: "error", message: "Conclua a verificação de segurança." };
+    return { status: "error", submission, message: "Conclua a verificação de segurança." };
   }
 
   const result = await authenticate(validation.data, captchaToken, { apiBaseUrl: getReunivaApiBaseUrl() });
   if (!result.ok) {
-    return { status: "error", message: failureMessages[result.reason] };
+    return { status: "error", submission, message: failureMessages[result.reason] };
   }
 
   const cookieStore = await cookies();
@@ -64,5 +67,5 @@ export async function loginAction(
     path: "/api/v1/auth",
   });
 
-  return { status: "success", message: "Login realizado com sucesso." };
+  return { status: "success", submission, message: "Login realizado com sucesso." };
 }
